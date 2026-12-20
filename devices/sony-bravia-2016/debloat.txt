@@ -1,0 +1,40 @@
+# Sony BRAVIA 2016 ("BRAVIA 2015" platform, SVP-DTV15), Android TV 8.0, firmware 6.827 / OPR2.170623.027.S16.
+# Tested on one TV on 2026-12-20. Disable only, never uninstall: TV_HOST=<tv ip> tools/disable.sh <this file>
+# Undo everything: TV_HOST=<tv ip> tools/restore.sh <this file>
+# Batches 1-3 remove telemetry, Sony's content apps and help apps. Batch 4 only makes sense with the Zenith OS launcher
+# installed as Home and its clock set as the screensaver (see docs/setup.md).
+
+# --- batch1-telemetry
+# Approved 2026-12-20; restore: TV_HOST=<tv ip> tools/restore.sh <this file>
+com.qterics.da.product
+com.sony.dtv.da.service
+com.google.android.feedback
+com.google.android.tv.bugreportsender
+com.sony.dtv.b2b.vendorprotocol
+
+# --- batch2-content
+# Approved 2026-12-20; restore: TV_HOST=<tv ip> tools/restore.sh <this file>
+com.sony.dtv.discovery
+com.sony.dtv.bivlinfo
+com.sony.dtv.sonyselect
+com.sony.dtv.sonyselect.overlay
+com.sony.dtv.indiametarecommendation
+android.autoinstalls.config.sony.bravia
+
+# --- batch3-help
+# Approved 2026-12-20; restore: TV_HOST=<tv ip> tools/restore.sh <this file>
+com.sony.dtv.shopsettings
+com.sony.dtv.customersupport
+com.sony.dtv.smarthelp
+com.sony.dtv.imanual
+com.sony.dtv.touchpad.tutorial
+com.google.android.tvtutorials
+
+# --- batch4-leftovers
+# Batch 4: leftovers of the stock Home, after the custom launcher and its screensaver took over.
+# Google's recommendations service: fed the stock launcher's rows, which no longer show.
+com.google.android.tvrecommendations
+# Google's Backdrop screensaver: replaced by the launcher's clock screensaver (screensaver_components).
+com.google.android.backdrop
+# Sony's customisation of the stock launcher, which is disabled.
+com.sony.dtv.tvlaunchercustomizer
