@@ -1,32 +1,36 @@
-# Zenith OS
+<p align="center"><img src="docs/animations/banner.svg" width="900" alt="Zenith OS: a temple outline against a sky turning from dusk to night, with a clock behind it"></p>
 
-**A calm, lock-screen style home screen for Android TV, on a debloated, faster TV.**
+<p align="center"><b>A calm, lock-screen style home screen for Android TV, on a debloated, faster TV.</b></p>
 
 A big centred clock with the picture's subject standing in front of it, one dock of app logos, the focused app's
 colour washing over the background, live weather, and a matching lock screen as the TV's screensaver. No root,
 nothing uninstalled, and every step can be undone.
 
-<p align="center"><img src="docs/images/before-after.jpg" width="860" alt="Stock Android TV home with ads on the left, the same TV running Zenith OS on the right"></p>
-
 <p align="center">
-  <img src="docs/images/home.jpg" width="420" alt="Zenith Home: centred clock in front of a city skyline, app logos in a glass dock">
-  <img src="docs/images/lock-screen.jpg" width="420" alt="Zenith lock screen: a large clock over a ringed planet">
+  <img src="docs/images/home.jpg" width="430" alt="Zenith OS Home: the Thanjavur temple at dusk with the clock behind its tower, app logos in a glass dock">
+  <img src="docs/images/lock-screen.jpg" width="430" alt="Zenith OS lock screen: a large clock with the temple's dome rising in front of it">
 </p>
+
+## How the depth clock works
+
+Each wallpaper comes in two layers: the picture, and its subject cut out on its own. Zenith OS draws the clock
+between them, so the tower stands in front of the time.
+
+<p align="center"><img src="docs/animations/depth-clock.webp" width="760" alt="The clock rises into place behind the temple tower, then the date appears above it"></p>
+
+After a few idle minutes the lock screen takes over, with its own picture and its own cut-out:
+
+<p align="center"><img src="docs/animations/day-to-night.webp" width="760" alt="Home at dusk fades through dark into the lock screen, where the temple dome rises in front of a large clock, and back"></p>
 
 ## Results
 
-Measured on a 2016 Sony BRAVIA running Android TV 8.0, stock vs Zenith, same test each time:
+<p align="center"><img src="docs/animations/results.svg" width="760" alt="Stock against Zenith OS: idle CPU 19.1% to 4.2%, Settings cold start 3.4 s to 1.3 s, Home screen memory 68 MB to 44 MB, janky frames 52% to 32%, return to Home 161 ms to 108 ms"></p>
 
-| | Stock | Zenith | |
-|---|---|---|---|
-| Idle CPU, whole TV | 19.1 % | **4.2 %** | −78 % |
-| Settings cold start | 3.4 s | **1.3 s** | −62 % |
-| Return to Home | 161 ms | **108 ms** | −33 % |
-| Janky frames | 52 % | **32 %** | −20 pts |
-| Home screen memory | 68 MB | **44 MB** | −35 % |
+Measured on a 2016 Sony BRAVIA running Android TV 8.0, the same test each time. Moving between tiles takes a little
+longer to settle (the focus glides), and boot time did not improve. Full numbers and method:
+[docs/results.md](docs/results.md).
 
-Moving between tiles takes a little longer to settle (the focus glides), and boot time did not improve. Full
-numbers and method: [docs/results.md](docs/results.md).
+<p align="center"><img src="docs/images/before-after.jpg" width="760" alt="Stock Android TV home with ads on the left, the same TV running Zenith OS on the right"></p>
 
 ## Features
 
@@ -54,7 +58,7 @@ Python 3, adb, JDK 17 and the Android SDK (platform 34).
 | [`themes/zenith/`](themes/zenith) | The theme: `config.json`, Home and lock pictures and their depth cut-outs |
 | [`devices/`](devices) | Debloat lists tested with Zenith |
 | [`tools/`](tools) | ADB client and scripts: `disable.sh`, `restore.sh`, `theme.sh`, `adb-closed.py` |
-| [`docs/`](docs) | Set-up guide, results, screenshots |
+| [`docs/`](docs) | Set-up guide, results, screenshots, and the README's animations (`docs/animations/make.py` rebuilds them from the theme) |
 
 ## Privacy
 
