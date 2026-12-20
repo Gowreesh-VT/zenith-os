@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zenith OS settings: dark text on the focused (white) pill, white everywhere else. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="#FF101418" />
+    <item android:color="#FFFFFFFF" />
+</selector>
