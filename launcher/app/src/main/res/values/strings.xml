@@ -54,6 +54,13 @@
     <string name="rows_below_dock_label">Rows below dock</string>
     <string name="dock_opacity_label">Dock band opacity</string>
     <string name="wallpaper_label">Wallpaper</string>
+    <string name="dock_menu">More</string>
+    <string name="menu_wallpapers">Wallpapers</string>
+    <string name="menu_lock_screen">Lock screen</string>
+    <string name="settings_section_home">Home screen</string>
+    <string name="settings_section_motion">Motion</string>
+    <string name="settings_section_system">System</string>
+    <string name="settings_apply_hint">Changes show on Home as soon as you go back.</string>
     <string name="wallpaper_state">Wallpaper: %1$s</string>
     <string name="wallpaper_none">None</string>
     <string name="wallpaper_applied">Wallpaper changed</string>

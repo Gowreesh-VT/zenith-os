@@ -117,11 +117,19 @@
             </intent-filter>
         </activity>
 
+        <!-- Zenith OS: the dock's ••• panel (theme dock_menu): wallpapers, lock screen, launcher settings. -->
+        <activity
+            android:name=".ZenithMenuActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+        <!-- No screenOrientation on the panel above: Android 8.0 refuses a see-through activity that requests one
+             ("Only fullscreen opaque activities can request orientation") and closes Home with it. -->
         <activity
             android:name=".LauncherSettingsActivity"
             android:exported="false"
             android:excludeFromRecents="true"
-            android:screenOrientation="landscape" />
+            android:theme="@style/Theme.ZenithOS.Overlay" />
         <!-- The system input switcher (com.android.tv.action.VIEW_INPUTS), which is what the remote's Input
              button becomes through the TV's Live TV app or InputKeyService. Disabled here and switched on by
              MainActivity only while handle_view_inputs is true (config.xml or a theme), for sets whose stock

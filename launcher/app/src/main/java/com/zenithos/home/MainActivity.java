@@ -110,6 +110,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
 
     private static final int LAUNCHER_SETTINGS_REQUEST = 42;
+    /** The dock's ••• panel (ZenithMenuActivity); it may ask Home to open Launcher settings afterwards. */
+    private static final int MENU_REQUEST = 43;
     /** Sent by QuickSettingsActivity: open Launcher settings from here so Home rebuilds when they close. */
     static final String ACTION_LAUNCHER_SETTINGS = "com.zenithos.home.action.LAUNCHER_SETTINGS";
     /** Sent by the "library" action word of app_keys: open the App library over Home (needs app_library). */
@@ -165,6 +167,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** config.xml ambient_glow, overridable by a theme. Off: the glow view is gone and no fade or colour animator
      *  is started for it, so a focus move costs nothing extra on a launcher that runs all day. */
     private boolean ambientGlow;
+    /** The wallpaper's cut-out in front of the clock (wallpaper_fg.png), tinted with the glow; null without one. */
+    private DepthLayer depthLayer;
     /** config.xml app_glow: the highlight takes the focused app's colour on every tile. */
     private boolean appGlow;
     /** config.xml glow_style: the shape setAmbient paints the glow mask in. */
@@ -637,7 +641,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             applyLockScreenClock(cfg.clockSizeSp);
         }
         setupWeather(cfg);
-        if (cfg.clockOffsetDp > 0) {
+        if (cfg.clockOffsetDp > 0 && centerClock != null) {
+            // clock_center: the date and clock move right together, to keep a depth subject that stands left of
+            // centre from hiding the first digit.
+            centerClock.setTranslationX(cfg.clockOffsetDp * density);
+        } else if (cfg.clockOffsetDp > 0) {
             clockBlock.setPadding(clockBlock.getPaddingLeft() + Math.round(cfg.clockOffsetDp * density),
                     clockBlock.getPaddingTop(), clockBlock.getPaddingRight(), clockBlock.getPaddingBottom());
         }
@@ -1249,6 +1257,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == MENU_REQUEST && resultCode == RESULT_OK && data != null
+                && ZenithMenuActivity.OPEN_SETTINGS.equals(data.getStringExtra(ZenithMenuActivity.EXTRA_OPEN))) {
+            startActivityForResult(new Intent(this, LauncherSettingsActivity.class), LAUNCHER_SETTINGS_REQUEST);
+            return;
+        }
         if (requestCode == LAUNCHER_SETTINGS_REQUEST && resultCode == RESULT_OK
                 && data != null && data.getBooleanExtra(LauncherSettingsActivity.EXTRA_REORDER, false)) {
             getIntent().putExtra(LauncherSettingsActivity.EXTRA_REORDER, true);
@@ -2284,6 +2297,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         // The default tint mode, SRC_IN, keeps the mask's alpha and takes the colour from the tint.
         glow.setTint(0xFF000000 | color);
+        if (depthLayer != null) depthLayer.glowChanged();
     }
 
     private void transitionAmbient(int color) {
@@ -2774,11 +2788,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             bitmap = gpu;
         }
         int screenWidth = getResources().getDisplayMetrics().widthPixels;
-        ImageView foreground = new ImageView(this);
-        foreground.setImageBitmap(bitmap);
-        foreground.setScaleType(ImageView.ScaleType.FIT_XY);
-        foreground.setFocusable(false);
-        foreground.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        DepthLayer foreground = new DepthLayer(this, bitmap, ambientGlow ? ambient : null);
+        depthLayer = foreground;
         View header = centerClock != null ? centerClock : (View) clockBlock.getParent();
         View content = centerClock != null ? centerClock : (View) header.getParent();
         root.addView(foreground, root.indexOfChild(content) + 1, new FrameLayout.LayoutParams(
@@ -4073,6 +4084,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     public void onOpenInput(String inputId) {
         openInput(inputId);
+    }
+
+    /** The dock's ••• tile (theme dock_menu). */
+    @Override
+    public void onMenuRequested() {
+        startActivityForResult(new Intent(this, ZenithMenuActivity.class), MENU_REQUEST);
     }
 
     /**

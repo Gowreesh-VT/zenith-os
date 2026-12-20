@@ -117,6 +117,9 @@ final class Config {
     boolean clockCenter;
     int homeGridHeightDp;
     boolean squareTiles;
+    /** Local addition, theme key dock_menu: the dock's last slot is a ••• tile (wallpapers, lock screen, launcher
+     *  settings) and the app that was there moves to the row below. Off by default. */
+    boolean dockMenu;
     String weatherCity = "", weatherLatitude = "", weatherLongitude = "";
     File lockWallpaper, lockForeground;
     int lockClockSizeSp;
@@ -790,6 +793,7 @@ final class Config {
             config.clockCenter = bool(json, "clock_center", false);
             config.homeGridHeightDp = integer(json, "home_grid_height", 150, 60, 500);
             config.squareTiles = bool(json, "square_tiles", false);
+            config.dockMenu = bool(json, "dock_menu", false);
             config.weatherCity = string(json, "weather_city", "").trim();
             config.weatherLatitude = string(json, "weather_latitude", "").trim();
             config.weatherLongitude = string(json, "weather_longitude", "").trim();
@@ -801,10 +805,22 @@ final class Config {
             config.lockForeground = config.lockWallpaper != null && lockFg.isFile() && lockFg.length() > 0 ? lockFg : null;
         }
         File foreground = dir != null ? new File(dir, WALLPAPER_FG_NAME) : null;
-        boolean ownSingle = wallpaperEnabled && wallpapers.size() == 1
-                && WALLPAPER_NAME.equals(wallpapers.get(0).getName());
-        config.wallpaperForeground = ownSingle && foreground != null && foreground.isFile() && foreground.length() > 0
-                ? foreground : null;
+        File shown = wallpaperEnabled && wallpapers.size() == 1 ? wallpapers.get(0) : null;
+        boolean ownSingle = shown != null && WALLPAPER_NAME.equals(shown.getName())
+                && dir != null && dir.equals(shown.getParentFile());
+        if (ownSingle) {
+            config.wallpaperForeground = foreground != null && foreground.isFile() && foreground.length() > 0
+                    ? foreground : null;
+        } else if (shown != null) {
+            // A picture from the wallpapers/ collection brings its own cut-out and, when it has one, its own
+            // lock screen (WallpaperRotation.companion), so the clock stays behind the right subject.
+            config.wallpaperForeground = WallpaperRotation.companion(shown, WallpaperRotation.FG);
+            File lock = WallpaperRotation.companion(shown, WallpaperRotation.LOCK);
+            if (lock != null) {
+                config.lockWallpaper = lock;
+                config.lockForeground = WallpaperRotation.companion(shown, WallpaperRotation.LOCK_FG);
+            }
+        }
         return config;
     }
 

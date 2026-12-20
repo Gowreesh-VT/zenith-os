@@ -26,6 +26,7 @@ final class WallpaperRotation {
         for (File entry : entries) {
             String name = entry.getName().toLowerCase(Locale.ROOT);
             if (entry.isFile() && entry.length() > 0 && entry.length() <= 10 * 1024 * 1024
+                    && !isCompanion(entry.getName())
                     && (name.endsWith(".jpg") || name.endsWith(".jpeg")
                     || name.endsWith(".png") || name.endsWith(".webp"))) {
                 result.add(entry);
@@ -33,6 +34,34 @@ final class WallpaperRotation {
             }
         }
         return result;
+    }
+
+    /**
+     * Zenith OS wallpaper sets: next to {@code temple.jpg} in the collection, {@code temple_fg.png} is its cut-out
+     * (drawn in front of the clock), and {@code temple_lock.jpg} with {@code temple_lock_fg.png} the matching lock
+     * screen. Those companions belong to their picture and are never offered or rotated on their own.
+     */
+    static final String FG = "_fg", LOCK = "_lock", LOCK_FG = "_lock_fg";
+
+    static boolean isCompanion(String fileName) {
+        String base = baseName(fileName);
+        return base.endsWith(FG) || base.endsWith(LOCK);
+    }
+
+    /** The picture's companion with this suffix ({@link #FG}, {@link #LOCK}, {@link #LOCK_FG}), or null. */
+    static File companion(File picture, String suffix) {
+        if (picture == null || picture.getParentFile() == null) return null;
+        String base = baseName(picture.getName());
+        for (String ext : new String[] {".png", ".jpg", ".jpeg", ".webp"}) {
+            File f = new File(picture.getParentFile(), base + suffix + ext);
+            if (f.isFile() && f.length() > 0) return f;
+        }
+        return null;
+    }
+
+    static String baseName(String fileName) {
+        int dot = fileName.lastIndexOf('.');
+        return dot > 0 ? fileName.substring(0, dot) : fileName;
     }
 
     static File find(List<File> images, String name) {

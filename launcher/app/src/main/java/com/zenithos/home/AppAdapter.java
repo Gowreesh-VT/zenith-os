@@ -66,10 +66,12 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         void onLibraryUp();
         /** A tile whose launch_actions entry is "input:<id>": switch to that TV input instead of opening an app. */
         void onOpenInput(String inputId);
+        /** The dock's ••• tile (theme dock_menu): wallpapers, lock screen and launcher settings. */
+        void onMenuRequested();
     }
 
     static final class Entry {
-        static final int APP = 0, HOME_SETTINGS = 1, CARD = 2, EMPTY = 3;
+        static final int APP = 0, HOME_SETTINGS = 1, CARD = 2, EMPTY = 3, MENU = 4;
 
         final int kind;
         final String label;
@@ -202,6 +204,8 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final List<String> favourites;
     /** Grid apps fill the dock slots dock_apps leaves free (config.xml, fill_dock). */
     private final boolean fillDock;
+    /** Theme dock_menu: the dock's last slot is the ••• tile; the app that was there moves to the next row. */
+    private final boolean dockMenu;
     /** Dock apps found at the last reload, and the empty slots after them. */
     private int docked, emptySlots;
     /** Never shown as tiles (res/values/config.xml, hidden_apps). */
@@ -236,6 +240,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         this.dockSize = dockSize;
         this.favourites = cfg.dockApps;
         this.fillDock = cfg.fillDock;
+        this.dockMenu = cfg.dockMenu;
         this.hidden = new HashSet<>(cfg.hiddenApps);
         this.libraryPreload = new HashSet<>(cfg.libraryApps);
         this.animations = cfg.animations;
@@ -345,7 +350,24 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
         docked = 0;
         while (docked < fresh.size() && isDocked(fresh.get(docked))) docked++;
-        emptySlots = dockRow && !reordering ? DockSlots.empty(docked, dockSize, fresh.size(), fillDock) : 0;
+        // dock_menu keeps the dock's last slot for the ••• tile: a dock app beyond it moves to the row below.
+        boolean menu = dockMenu && dockRow && !singleRow && !reordering && dockSize > 1;
+        int dockSlots = menu ? dockSize - 1 : dockSize;
+        if (docked > dockSlots) docked = dockSlots;
+        emptySlots = dockRow && !reordering ? DockSlots.empty(docked, dockSlots, fresh.size(), fillDock) : 0;
+        if (menu) {
+            Drawable dots = ctx.getDrawable(R.drawable.ic_more);
+            Entry more = new Entry(Entry.MENU, ctx.getString(R.string.dock_menu), new ComponentName(ctx, "dock-menu"),
+                    null, dots, null, 0xFF8FA3BF);
+            more.logo = dots;
+            if (emptySlots > 0) {
+                // Free dock slots follow the apps: the ••• tile goes right after them, so focus can reach it.
+                fresh.add(docked, more);
+                docked++;
+            } else {
+                fresh.add(Math.min(dockSlots, fresh.size()), more);
+            }
+        }
         for (int i = 0; i < emptySlots; i++) {
             fresh.add(docked + i, new Entry(Entry.EMPTY, "", new ComponentName(ctx, "empty-dock-slot-" + i),
                     null, null, null, 0));
@@ -542,6 +564,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
         h.card.setOnClickListener(v -> launch(e));
         h.card.setOnLongClickListener(v -> {
+            if (e.kind == Entry.MENU) return true;
             if (tileMenu) {
                 int pos = h.getBindingAdapterPosition();
                 if (pos != RecyclerView.NO_POSITION) listener.onTileLongPress(pos, v);
@@ -560,6 +583,10 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     /** Opens the tile's activity by explicit component, with no extras: a card can name nothing else. */
     @SuppressWarnings("deprecation")
     private void launch(Entry e) {
+        if (e.kind == Entry.MENU) {
+            listener.onMenuRequested();
+            return;
+        }
         if (e.kind == Entry.HOME_SETTINGS) {
             ctx.startActivity(new Intent(ctx, HomeSettingsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -652,7 +679,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         List<String> keys = new ArrayList<>();
         for (int i = 0; i < movableCount(); i++) {
             Entry e = items.get(i);
-            if (e.kind != Entry.EMPTY) keys.add(e.component.flattenToShortString());
+            if (e.kind != Entry.EMPTY && e.kind != Entry.MENU) keys.add(e.component.flattenToShortString());
         }
         return keys;
     }
