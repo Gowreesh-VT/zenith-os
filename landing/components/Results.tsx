@@ -5,7 +5,7 @@ import { SplitText } from "./SplitText";
 import { clamp, easeInOut, lerp, motion } from "@/lib/motion";
 import css from "./Results.module.css";
 
-type Row = { name: string; stock: number; zenith: number; unit: string; digits?: number; delta: string; worse?: boolean };
+type Row = { name: string; stock: number; zenith: number; unit: string; digits?: number; delta: string };
 
 /** Measured on the TV, one run per state: zenith-os/docs/results.md. Lower is better for every row. */
 const ROWS: Row[] = [
@@ -14,7 +14,6 @@ const ROWS: Row[] = [
   { name: "Home screen memory", stock: 68, zenith: 44, unit: " MB", delta: "−35%" },
   { name: "Return to Home", stock: 161, zenith: 108, unit: " ms", delta: "−33%" },
   { name: "Janky frames", stock: 52, zenith: 32, unit: "%", delta: "−20 pts" },
-  { name: "Focus movement", stock: 325, zenith: 415, unit: " ms", delta: "+28%", worse: true },
 ];
 
 /** Every bar is drawn relative to its own stock value, so stock ends on one shared line. */
@@ -104,7 +103,7 @@ export default function Results() {
           <p className={css.axis} aria-hidden="true"><span>Stock</span></p>
           <ul className={css.rows}>
             {ROWS.map((r, i) => (
-              <li key={r.name} className={`${css.row}${r.worse ? " " + css.worse : ""}`} ref={el => { rows.current[i] = el; }}
+              <li key={r.name} className={css.row} ref={el => { rows.current[i] = el; }}
                 style={vars({ "--end": share(r, r.stock) + "%", "--k": "0" })}>
                 <span className={css.name}>{r.name}</span>
                 <span className={css.track} aria-hidden="true"><i /><b /></span>
@@ -113,14 +112,14 @@ export default function Results() {
                 </span>
                 <span className={css.delta} aria-hidden="true">{r.delta}</span>
                 <span className={css.sr}>
-                  Stock {show(r, r.stock)}, Zenith OS {show(r, r.zenith)}, {r.delta}{r.worse ? ", slower" : ""}
+                  Stock {show(r, r.stock)}, Zenith OS {show(r, r.zenith)}, {r.delta}
                 </span>
               </li>
             ))}
           </ul>
           <p className={css.note}>
-            Shorter is better. Focus got slower because the new launcher glides between tiles. Boot time didn&apos;t improve
-            (53 s, then 61 s). One run per state, so small differences are noise.
+            Shorter is better. Two things didn&apos;t improve: moving focus got slower (325 ms, then 415 ms) because the new
+            launcher glides between tiles, and so did boot time (53 s, then 61 s). One run per state, so small differences are noise.
           </p>
         </div>
       </div>
