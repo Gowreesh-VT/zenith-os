@@ -213,8 +213,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 .tv[data-scene="city"] .tv__glow { background-image: url(/assets/city-bg.avif); }
 .tv[data-scene="dome"] .tv__glow { background-image: url(/assets/dome-bg.avif); }
 
-.hero { position: absolute; left: var(--pad); bottom: clamp(28px, 8vh, 90px); z-index: 10; max-width: 640px; }
-.hero::before { content: ""; position: absolute; left: calc(var(--pad) * -1); width: 100vw; bottom: calc(clamp(28px, 8vh, 90px) * -1); top: -30%;
+.hero { --rise: clamp(28px, 8vh, 90px); position: absolute; left: var(--pad); bottom: var(--rise); z-index: 10; max-width: 640px; }
+.hero::before { content: ""; position: absolute; left: calc(var(--pad) * -1); width: 100vw; bottom: calc(var(--rise) * -1); top: -30%;
   z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(11,7,23,.85), rgba(11,7,23,.4) 55%, transparent); }
 .hero__title { margin: 0; font-size: clamp(48px, 8.4vw, 128px); line-height: .92; font-weight: 800; letter-spacing: -.045em; }
 .hero__title em { color: var(--gold); padding-right: .04em; }
@@ -243,10 +243,18 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
   box-shadow: 0 0 10px rgba(255,179,92,.6); }
 .carousel__bar { background: linear-gradient(rgba(246,239,228,.22), rgba(246,239,228,.22)) center / 100% 2px no-repeat; }
 @media (max-width: 760px) {
-  .carousel { left: 50%; right: auto; transform: translateX(-50%); top: 84px; bottom: auto; width: 200px; }
-  .carousel__now b { font-size: 20px; }
+  /* one slim row under the buttons: the top belongs to the clock */
+  .hero { --rise: calc(clamp(20px, 4vh, 36px) + 52px); }
+  .carousel { left: var(--pad); bottom: clamp(20px, 4vh, 36px); width: auto; flex-direction: row; align-items: center; gap: 16px; }
+  .carousel__label { display: none; }
+  .carousel__now b { min-width: 3.4em; font-size: 20px; }
+  .carousel__bars { flex: 1; }
+  .carousel__bar { height: 28px; }
 }
 
+
+/* small phones: both buttons on one row, so the headline stays clear of the clock */
+@media (max-width: 385px) { .hero__cta { flex-wrap: nowrap; gap: 8px; } .hero__cta .btn { padding-inline: 14px; gap: 6px; font-size: 14px; white-space: nowrap; } }
 
 .intro__say { position: absolute; left: 50%; top: 50%; z-index: 9; transform: translate(-50%, -50%); width: min(92vw, 1100px); text-align: center;
   font-size: clamp(34px, 6vw, 92px); font-weight: 800; line-height: 1; letter-spacing: -.04em; opacity: 0; pointer-events: none;
