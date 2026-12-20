@@ -1,0 +1,23 @@
+# Python and build output
+tools/venv/
+tools/adbkey/
+__pycache__/
+launcher/.gradle/
+launcher/build/
+launcher/app/build/
+launcher/local.properties
+launcher/hs_err_pid*.log
+launcher/replay_pid*.log
+*.apk
+*.aab
+.DS_Store
+
+# Your own TV: backups, screenshots, notes and your personal theme never get published.
+# backup/ holds serials and device names, shots/ can show Wi-Fi names or account pictures,
+# my-theme/ holds your weather location.
+backup/
+shots/
+work/
+my-theme/
+traces/
+bench-results/
