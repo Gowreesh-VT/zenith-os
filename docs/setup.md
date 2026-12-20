@@ -26,7 +26,7 @@ You can also hand the whole job to a coding agent (Claude Code, Codex, Gemini CL
 ## 1. Get the tools ready
 
 ```bash
-git clone https://github.com/<your-account>/zenith-os
+git clone https://github.com/Gowreesh-VT/zenith-os
 cd zenith-os
 python3 -m venv tools/venv
 tools/venv/bin/pip install -r tools/requirements.txt
