@@ -145,10 +145,11 @@ Every key in `config.json` is optional; a missing key keeps the launcher's defau
 | `clock_size` | sp, e.g. `130` | Size of the Home clock |
 | `home_grid_height` | dp, e.g. `120` | Room kept at the bottom for the dock; the picture fills the rest. Down scrolls to the other apps |
 | `square_tiles` | `true` / `false` | Square tiles showing each app's logo with its background removed, on dark glass |
+| `dock_menu` | `true` / `false` | The dock's last slot becomes a ••• tile (the app that was there moves to the row below). It opens a panel with every wallpaper to pick from, the lock screen and launcher settings |
 | `weather_city` | text | Name shown next to the temperature |
 | `weather_latitude`, `weather_longitude` | e.g. `"51.51"`, `"-0.13"` (London) | Where to get the weather for. Leave empty for no weather |
 | `lock_clock_size` | sp, e.g. `220` | Size of the lock-screen clock |
-| `clock_offset` | dp | Without `clock_center`: shifts the header clock right |
+| `clock_offset` | dp, e.g. `45` | Shifts the clock right: the centred clock and its date with `clock_center`, else the header clock. Use it when the picture's subject stands left of centre, so it overlaps the first digit without hiding it |
 
 **Layout and look** (used by the `zenith` theme):
 
@@ -169,6 +170,23 @@ Every key in `config.json` is optional; a missing key keeps the launcher's defau
 
 Files: `wallpaper_fg.png` (depth layer for Home), `lock.jpg` and `lock_fg.png` (lock screen). With a `lock.jpg`,
 the clock screensaver turns into the lock screen: a fixed, centred clock instead of one that drifts.
+
+### More wallpapers to pick from on the TV
+
+Put extra pictures in the theme's `wallpapers/` folder. Each one can bring its own depth layer and lock screen, named
+after it:
+
+| File | What it is |
+|---|---|
+| `wallpapers/periya-kovil.jpg` | The Home picture. Its name shows in the picker as "Periya kovil" |
+| `wallpapers/periya-kovil_fg.png` | Optional: its subject cut out, drawn in front of the clock |
+| `wallpapers/periya-kovil_lock.jpg` | Optional: the lock screen that goes with it |
+| `wallpapers/periya-kovil_lock_fg.png` | Optional: the lock picture's cut-out |
+
+With `dock_menu` on, press ••• at the end of the dock and pick a picture. Home switches at once, with that picture's
+cut-out and lock screen; the theme's own `wallpaper.jpg` stays in the list as "Theme default". Pushing the theme
+again resets the choice to the default. Keep `wallpaper_rotation_minutes` at `0`, or Home rotates through the
+collection instead.
 
 ## Troubleshooting
 

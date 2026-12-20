@@ -34,6 +34,7 @@ numbers and method: [docs/results.md](docs/results.md).
 - **Logo dock:** each app's own icon with its background removed, on dark glass. Works for any app you install later.
 - **Focus colour:** the app's name shows above the dock and its colour tints the background.
 - **Lock screen:** its own picture and depth layer, used as Android's screensaver after five idle minutes.
+- **Wallpaper picker:** a ••• tile at the end of the dock opens every wallpaper as a picture to pick on the TV; each one can bring its own cut-out and lock screen.
 - **Weather:** current conditions from Open-Meteo, only if you set a location.
 - **Debloat:** disable-only lists with a one-line restore.
 
