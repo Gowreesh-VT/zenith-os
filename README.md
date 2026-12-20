@@ -1,75 +1,174 @@
-<p align="center"><img src="docs/animations/banner.svg" width="900" alt="Zenith OS: a temple outline against a sky turning from dusk to night, with a clock behind it"></p>
+<p align="center"><img src="docs/animations/hero.webp" width="100%" alt="The words Zenith OS standing behind a temple dome at sunset, sinking out of sight as a large clock rises in their place"></p>
 
-<p align="center"><b>A calm, lock-screen style home screen for Android TV, on a debloated, faster TV.</b></p>
-
-A big centred clock with the picture's subject standing in front of it, one dock of app logos, the focused app's
-colour washing over the background, live weather, and a matching lock screen as the TV's screensaver. No root,
-nothing uninstalled, and every step can be undone.
+<h3 align="center">Your old Android TV, without the ads and the lag.</h3>
 
 <p align="center">
-  <img src="docs/images/home.jpg" width="430" alt="Zenith OS Home: the Thanjavur temple at dusk with the clock behind its tower, app logos in a glass dock">
-  <img src="docs/images/lock-screen.jpg" width="430" alt="Zenith OS lock screen: a large clock with the temple's dome rising in front of it">
+  A big clock, your own picture, one row of apps.<br>
+  No root, nothing uninstalled, and every step can be undone.
 </p>
 
-## How the depth clock works
+<p align="center">
+  <a href="#set-up">Set up</a> &nbsp;·&nbsp;
+  <a href="#the-clock-trick">The clock trick</a> &nbsp;·&nbsp;
+  <a href="#on-the-tv">On the TV</a> &nbsp;·&nbsp;
+  <a href="docs/results.md">All the numbers</a>
+</p>
 
-Each wallpaper comes in two layers: the picture, and its subject cut out on its own. Zenith OS draws the clock
-between them, so the tower stands in front of the time.
+<br>
 
-<p align="center"><img src="docs/animations/depth-clock.webp" width="760" alt="The clock rises into place behind the temple tower, then the date appears above it"></p>
+## Same TV, before and after
 
-After a few idle minutes the lock screen takes over, with its own picture and its own cut-out:
+<p align="center"><img src="docs/animations/compare.webp" width="100%" alt="A gold line wipes between the stock Android TV home, full of sponsored rows, and Zenith OS on the same TV"></p>
 
-<p align="center"><img src="docs/animations/day-to-night.webp" width="760" alt="Home at dusk fades through dark into the lock screen, where the temple dome rises in front of a large clock, and back"></p>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/animations/stats-narrow.svg">
+    <img src="docs/animations/stats.svg" width="100%" alt="78% less idle CPU (19.1% to 4.2%), 62% less wait for Settings (3.4 s to 1.3 s), 35% less launcher memory (68 MB to 44 MB), 33% less wait for Home (161 ms to 108 ms)">
+  </picture>
+</p>
 
-## Results
+Measured on a 2016 Sony BRAVIA with Android TV 8.0, one run before and one after. Two things did not get better:
+moving between tiles takes a little longer to settle, because the focus glides, and the TV boots no faster.
+[See every number and how it was measured](docs/results.md).
 
-<p align="center"><img src="docs/animations/results.svg" width="760" alt="Stock against Zenith OS: idle CPU 19.1% to 4.2%, Settings cold start 3.4 s to 1.3 s, Home screen memory 68 MB to 44 MB, janky frames 52% to 32%, return to Home 161 ms to 108 ms"></p>
+<br>
 
-Measured on a 2016 Sony BRAVIA running Android TV 8.0, the same test each time. Moving between tiles takes a little
-longer to settle (the focus glides), and boot time did not improve. Full numbers and method:
-[docs/results.md](docs/results.md).
+## The clock trick
 
-<p align="center"><img src="docs/images/before-after.jpg" width="760" alt="Stock Android TV home with ads on the left, the same TV running Zenith OS on the right"></p>
+The tower stands in front of the time. There are three layers, and the clock goes in the middle.
 
-## Features
+<table>
+  <tr>
+    <td width="33%"><img src="docs/animations/layer-1.webp" alt="A temple at dusk"></td>
+    <td width="33%"><img src="docs/animations/layer-2.webp" alt="The clock and date alone on a dark background"></td>
+    <td width="33%"><img src="docs/animations/layer-3.webp" alt="The temple cut out on a dark background"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>1.</b> Your picture</td>
+    <td align="center"><b>2.</b> The clock</td>
+    <td align="center"><b>3.</b> The subject, cut out</td>
+  </tr>
+</table>
 
-- **Depth clock:** the wallpaper's subject (`wallpaper_fg.png`) is drawn in front of the time, like a phone lock screen.
-- **Logo dock:** each app's own icon with its background removed, on dark glass. Works for any app you install later.
-- **Focus colour:** the app's name shows above the dock and its colour tints the background.
-- **Lock screen:** its own picture and depth layer, used as Android's screensaver after five idle minutes.
-- **Wallpaper picker:** a ••• tile at the end of the dock opens every wallpaper as a picture to pick on the TV; each one can bring its own cut-out and lock screen.
-- **Weather:** current conditions from Open-Meteo, only if you set a location.
-- **Debloat:** disable-only lists with a one-line restore.
+<p align="center"><img src="docs/animations/depth-clock.webp" width="100%" alt="The clock rises into place behind the temple tower, then the date appears above it"></p>
 
-## Get started
+Any background remover can make the cut-out. [How to use your own picture](docs/setup.md#5-make-the-theme-yours).
 
-**[docs/setup.md](docs/setup.md)** takes you through it: connect, back up, debloat, build and install,
-make the theme yours, set the screensaver, close ADB, and undo.
+<br>
 
-You need an Android TV or Google TV on Android 8.0 or newer with Network debugging on, and a laptop with
+## On the TV
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/home.jpg" alt="Home: the temple at dusk, the clock behind its tower and a row of app logos">
+      <br><b>Home</b><br>
+      One dock of app logos on dark glass. The app you are on shows its name and tints the whole picture.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/lock-screen.jpg" alt="Lock screen: a large clock with the temple dome in front of it">
+      <br><b>Lock screen</b><br>
+      Takes over as the screensaver after five idle minutes, with its own picture and cut-out.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/picker.jpg" alt="The wallpaper picker with two pictures, Theme default and City tower">
+      <br><b>Wallpaper picker</b><br>
+      Press ••• at the end of the dock and choose with the remote. The lock screen changes to match.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/city.jpg" alt="Home with the City tower picture: a lit tower at night in front of the clock">
+      <br><b>City tower</b><br>
+      The second picture that comes with it. Add your own and they show up in the picker too.
+    </td>
+  </tr>
+</table>
+
+Weather is optional. It is the only thing the launcher uses the internet for, and only once you set a location.
+There are no accounts and no analytics. [More on privacy](docs/setup.md#privacy).
+
+<br>
+
+## Set up
+
+You need an Android TV or Google TV on **Android 8.0 or newer** with Network debugging on, and a laptop with
 Python 3, adb, JDK 17 and the Android SDK (platform 34).
 
-## What's in here
+This is the short version. Follow **[the full guide](docs/setup.md)** when you do it.
+
+### <img src="docs/animations/step-01.svg" width="72" align="center" alt="1."> &nbsp;Get the tools ready
+
+```bash
+git clone https://github.com/Gowreesh-VT/zenith-os
+```
+
+### <img src="docs/animations/step-02.svg" width="72" align="center" alt="2."> &nbsp;Connect and back up
+
+Read-only. Save the TV's app list and settings before you change anything.
+
+### <img src="docs/animations/step-03.svg" width="72" align="center" alt="3."> &nbsp;Debloat
+
+```bash
+TV_HOST=192.168.1.50 tools/disable.sh devices/sony-bravia-2016/debloat.txt
+```
+
+Unwanted apps are switched off, never uninstalled. That list is for the 2016 Sony BRAVIA, so make your own for
+another TV.
+
+### <img src="docs/animations/step-04.svg" width="72" align="center" alt="4."> &nbsp;Build and install
+
+```bash
+TV_HOST=192.168.1.50 launcher/build-and-install.sh
+```
+
+The stock launcher is switched off only after Zenith OS is confirmed as Home.
+
+### <img src="docs/animations/step-05.svg" width="72" align="center" alt="5."> &nbsp;Make it yours
+
+Your picture, clock size and apps, all set in [the theme](docs/setup.md#5-make-the-theme-yours).
+
+### <img src="docs/animations/step-06.svg" width="72" align="center" alt="6."> &nbsp;Turn on the lock screen
+
+Set it as the TV's screensaver.
+
+### <img src="docs/animations/step-07.svg" width="72" align="center" alt="7."> &nbsp;Close ADB
+
+Switch Network debugging off, then check that it really is closed.
+
+### <img src="docs/animations/step-08.svg" width="72" align="center" alt="8."> &nbsp;Changed your mind? Undo it
+
+```bash
+TV_HOST=192.168.1.50 tools/restore.sh devices/sony-bravia-2016/debloat.txt
+```
+
+This brings the apps back. The guide covers [the launcher and screensaver](docs/setup.md#undo-everything) too.
+
+<br>
+
+Using a coding agent? Point it at the guide and [AGENTS.md](AGENTS.md), which holds the safety rules it must follow.
+
+<br>
+
+<details>
+<summary><b>What's in this repo</b></summary>
+<br>
 
 | Path | What it is |
 |---|---|
 | [`launcher/`](launcher) | The launcher (package `com.zenithos.home`), plain Java, `minSdk` 26 |
-| [`themes/zenith/`](themes/zenith) | The theme: `config.json`, Home and lock pictures and their depth cut-outs |
-| [`devices/`](devices) | Debloat lists tested with Zenith |
+| [`themes/zenith/`](themes/zenith) | The theme: `config.json`, the pictures and their cut-outs |
+| [`devices/`](devices) | Debloat lists tested with Zenith OS |
 | [`tools/`](tools) | ADB client and scripts: `disable.sh`, `restore.sh`, `theme.sh`, `adb-closed.py` |
-| [`docs/`](docs) | Set-up guide, results, screenshots, and the README's animations (`docs/animations/make.py` rebuilds them from the theme) |
+| [`landing/`](landing) | The landing page (Next.js, static export) |
+| [`docs/`](docs) | Set-up guide, results and screenshots. `docs/animations/make.py` rebuilds the pictures on this page |
 
-## Privacy
-
-The launcher asks the internet for one thing only, the weather, and only when the theme's `weather_*` keys
-are set: [details](docs/setup.md#privacy). No accounts, no analytics.
+</details>
 
 ## Credits
 
-Zenith OS is built on **[cleanyourtv](https://github.com/Gathin23/cleanyourtv)** by Gathin and its contributors
-(MIT): the launcher, the ADB tools and their safety checks, and the Sony debloat list all come from it. Zenith
-adds the centred depth clock, the lock screen, the logo dock, the weather and the theme. The look was inspired by
-[Fuji Home](https://github.com/PRODHOSH/fuji-home). Weather by [Open-Meteo](https://open-meteo.com).
+Zenith OS is built on **[cleanyourtv](https://github.com/Gathin23/cleanyourtv)** by Gathin and its contributors (MIT).
+The launcher, the ADB tools and their safety checks, and the Sony debloat list all come from it. Zenith OS adds the
+centred depth clock, the lock screen, the logo dock, the weather and the theme.
 
 Released under the [MIT licence](LICENSE).

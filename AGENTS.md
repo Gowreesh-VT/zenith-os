@@ -30,6 +30,7 @@ Follow [docs/setup.md](docs/setup.md) step by step on the real TV. These safety 
 | `tools/` | The ADB client (`tv.py`) and scripts. Keep their safety checks as they are |
 | `devices/` | Tested debloat lists: one folder per TV, a `debloat.txt` with a reason for every package |
 | `docs/` | Set-up guide, results, screenshots |
+| `landing/` | The landing page, Next.js static export. It has its own [AGENTS.md](landing/AGENTS.md). Check: `npm run lint && npm run build` |
 
 Rules:
 
