@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Zenith OS: a temple outline against a sky turning from dusk to night, with a clock behind it">
+  <style>
+    .sky1 { animation: sky1 16s ease-in-out infinite alternate; }
+    .sky2 { animation: sky2 16s ease-in-out infinite alternate; }
+    .sky3 { animation: sky3 16s ease-in-out infinite alternate; }
+    @keyframes sky1 { from { stop-color: #2B1D6B; } to { stop-color: #070A1E; } }
+    @keyframes sky2 { from { stop-color: #8E3B7A; } to { stop-color: #1A1748; } }
+    @keyframes sky3 { from { stop-color: #FF8A2A; } to { stop-color: #4A2A5E; } }
+    .s { fill: #fff; opacity: 0; animation: tw 16s ease-in-out infinite alternate; }
+    .s1 { animation-delay: -2s; } .s2 { animation-delay: -5s; } .s3 { animation-delay: -8s; }
+    @keyframes tw { 0%, 35% { opacity: 0; } 70% { opacity: .55; } 85% { opacity: .9; } 100% { opacity: .7; } }
+    .clock { font: 700 150px -apple-system, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              fill: #fff; letter-spacing: -2px; }
+    .m1 { animation: m1 8s steps(1) infinite; } .m2 { animation: m2 8s steps(1) infinite; }
+    @keyframes m1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes m2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    .rise { animation: rise 1.6s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .title { font: 800 64px -apple-system, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              fill: #fff; letter-spacing: -1px; }
+    .tag { font: 500 22px -apple-system, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            fill: #fff; opacity: .8; }
+    .glow { animation: glow 16s ease-in-out infinite alternate; }
+    @keyframes glow { from { opacity: .9; } to { opacity: .25; } }
+  </style>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="sky1" stop-color="#2B1D6B"/>
+      <stop offset=".55" class="sky2" stop-color="#8E3B7A"/>
+      <stop offset="1" class="sky3" stop-color="#FF8A2A"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".72" cy="1" r=".55">
+      <stop offset="0" stop-color="#FFB15A" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFB15A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card"><rect width="1200" height="400" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="400" fill="url(#sky)"/>
+    <rect width="1200" height="400" fill="url(#sun)" class="glow"/>
+    <circle cx="396" cy="46" r="1" class="s s0"/><circle cx="104" cy="125" r="1.4" class="s s1"/><circle cx="696" cy="201" r="1" class="s s2"/><circle cx="63" cy="104" r="1" class="s s3"/><circle cx="299" cy="128" r="1" class="s s0"/><circle cx="979" cy="40" r="1" class="s s1"/><circle cx="752" cy="135" r="1" class="s s2"/><circle cx="689" cy="96" r="1" class="s s3"/><circle cx="74" cy="191" r="1.4" class="s s0"/><circle cx="506" cy="126" r="1.4" class="s s1"/><circle cx="670" cy="155" r="1" class="s s2"/><circle cx="695" cy="146" r="1.4" class="s s3"/><circle cx="133" cy="161" r="1" class="s s0"/><circle cx="738" cy="117" r="1.8" class="s s1"/><circle cx="922" cy="110" r="1.8" class="s s2"/><circle cx="439" cy="66" r="1" class="s s3"/><circle cx="831" cy="65" r="1.4" class="s s0"/><circle cx="629" cy="194" r="1.8" class="s s1"/><circle cx="354" cy="216" r="1" class="s s2"/><circle cx="614" cy="49" r="1.4" class="s s3"/><circle cx="196" cy="115" r="1" class="s s0"/><circle cx="1136" cy="31" r="1.4" class="s s1"/><circle cx="415" cy="87" r="1.8" class="s s2"/><circle cx="693" cy="109" r="1" class="s s3"/><circle cx="1116" cy="112" r="1" class="s s0"/><circle cx="90" cy="159" r="1.8" class="s s1"/><circle cx="350" cy="94" r="1.4" class="s s2"/><circle cx="46" cy="110" r="1" class="s s3"/><circle cx="729" cy="116" r="1" class="s s0"/><circle cx="911" cy="42" r="1" class="s s1"/><circle cx="482" cy="203" r="1.8" class="s s2"/><circle cx="113" cy="107" r="1.4" class="s s3"/><circle cx="1045" cy="183" r="1.4" class="s s0"/><circle cx="839" cy="217" r="1.8" class="s s1"/><circle cx="1131" cy="46" r="1" class="s s2"/><circle cx="196" cy="150" r="1" class="s s3"/><circle cx="583" cy="136" r="1.4" class="s s0"/><circle cx="347" cy="45" r="1.4" class="s s1"/><circle cx="727" cy="80" r="1" class="s s2"/><circle cx="821" cy="121" r="1" class="s s3"/><circle cx="550" cy="194" r="1.8" class="s s0"/><circle cx="482" cy="96" r="1.8" class="s s1"/><circle cx="756" cy="28" r="1" class="s s2"/><circle cx="1162" cy="105" r="1" class="s s3"/><circle cx="414" cy="26" r="1" class="s s0"/><circle cx="677" cy="125" r="1.4" class="s s1"/><circle cx="732" cy="29" r="1" class="s s2"/><circle cx="732" cy="45" r="1.4" class="s s3"/><circle cx="1128" cy="138" r="1.8" class="s s0"/><circle cx="162" cy="189" r="1.8" class="s s1"/><circle cx="577" cy="79" r="1" class="s s2"/><circle cx="139" cy="85" r="1.4" class="s s3"/><circle cx="575" cy="157" r="1" class="s s0"/><circle cx="258" cy="210" r="1.4" class="s s1"/><circle cx="190" cy="126" r="1" class="s s2"/><circle cx="899" cy="76" r="1" class="s s3"/><circle cx="828" cy="69" r="1.4" class="s s0"/><circle cx="1074" cy="88" r="1" class="s s1"/><circle cx="638" cy="175" r="1.4" class="s s2"/><circle cx="758" cy="141" r="1" class="s s3"/>
+    <g class="rise">
+      <text x="968" y="228" text-anchor="middle" class="clock m1">4:03</text>
+      <text x="968" y="228" text-anchor="middle" class="clock m2">4:04</text>
+    </g>
+    <path d="M610.0,372.0 L650.0,372.0 L650.0,372.0 L650.0,358.7 L656.2,354.3 L659.2,354.3 L659.2,341.0 L665.4,336.5 L668.3,336.5 L668.3,323.2 L674.5,318.8 L677.5,318.8 L677.5,305.5 L683.7,301.1 L686.7,301.1 L686.7,287.8 L692.9,283.4 L695.8,283.4 L695.8,270.1 L702.0,265.6 L705.0,265.6 L705.0,252.3 L711.2,247.9 L714.1,247.9 L714.1,234.6 L720.4,230.2 L723.3,230.2 L723.3,216.9 L729.5,212.5 L732.5,212.5 L732.5,199.2 L738.7,194.7 L741.6,194.7 L741.6,181.4 L747.8,177.0 L748.0,177.0 Q748.0,137.0 790.0,134.5 L787.0,134.5 L787.0,122.0 L790.0,114.5 L793.0,122.0 L793.0,134.5 Q832.0,137.0 832.0,177.0 L832.2,177.0 L838.4,181.4 L838.4,194.7 L841.3,194.7 L847.5,199.2 L847.5,212.5 L850.5,212.5 L856.7,216.9 L856.7,230.2 L859.6,230.2 L865.9,234.6 L865.9,247.9 L868.8,247.9 L875.0,252.3 L875.0,265.6 L878.0,265.6 L884.2,270.1 L884.2,283.4 L887.1,283.4 L893.3,287.8 L893.3,301.1 L896.3,301.1 L902.5,305.5 L902.5,318.8 L905.5,318.8 L911.7,323.2 L911.7,336.5 L914.6,336.5 L920.8,341.0 L920.8,354.3 L923.8,354.3 L930.0,358.7 L930.0,372.0 L930.0,372.0 L970.0,372.0 Z" fill="#0B0A16"/>
+    <rect x="0" y="372" width="1200" height="28" fill="#0B0A16"/><rect x="600" y="352" width="380" height="22" fill="#0B0A16"/><path d="M930,372 L930,318 L1010,318 L1010,300 L1070,300 L1070,318 L1160,318 L1160,372 Z" fill="#0B0A16"/><path d="M930,322 L1160,322" stroke="#FFB15A" stroke-opacity=".25" stroke-width="2"/>
+    <text x="64" y="178" class="title">Zenith OS</text>
+    <text x="66" y="222" class="tag">A calm home screen for Android TV.</text>
+    <text x="66" y="254" class="tag">Faster, ad-free, and all yours.</text>
+  </g>
+</svg>
