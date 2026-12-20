@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Zenith OS</title>
+  <defs>
+    <linearGradient id="tile" x2=".65" y2="1">
+      <stop stop-color="#302051"/>
+      <stop offset="1" stop-color="#100a20"/>
+    </linearGradient>
+    <linearGradient id="base" x2="1" y2=".2" x1=".22">
+      <stop stop-color="#763fd9"/>
+      <stop offset="1" stop-color="#d19cff"/>
+    </linearGradient>
+    <linearGradient id="rise" x1=".2" y1="1" x2=".8" y2="0">
+      <stop stop-color="#ae78ff"/>
+      <stop offset=".65" stop-color="#ff8191"/>
+      <stop offset="1" stop-color="#ef5d50"/>
+    </linearGradient>
+    <linearGradient id="top">
+      <stop stop-color="#fff0c9"/>
+      <stop offset="1" stop-color="#ffaf51"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="63" height="63" rx="16" fill="url(#tile)" stroke="#ffffff" stroke-opacity=".18"/>
+  <path fill="url(#base)" d="M12 49 22 40H54Q52 51 42 51H16Q13 51 12 49Z"/>
+  <path fill="url(#rise)" d="M26.22 24H40L16 51C10 51 8 45 12 40Z"/>
+  <path fill="url(#top)" d="M10 24Q12 13 22 13H37C43 13 45 19 41 23L40 24Z"/>
+  <circle cx="51.5" cy="18.5" r="5.5" fill="#ffbd62"/>
+</svg>
