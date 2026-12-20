@@ -13,17 +13,21 @@ const title = "Zenith OS: a calm home screen for Android TV";
 const description =
   "Zenith OS is a lock-screen style home screen for Android TV, on a debloated, faster TV. A depth clock, one dock of app logos, a matching lock screen. No root, nothing uninstalled, every step undoable.";
 
+// What people see when the link is shared in a chat or a post.
+const shareTitle = "Zenith OS: your TV, finally calm";
+const shareText = "A free, open-source home screen for Android TV. One big clock, your apps in a single row, and a faster TV. No root, and you can undo every step.";
+
 export const metadata: Metadata = {
   ...(site ? { metadataBase: new URL(site) } : {}),
   title,
   description,
   openGraph: {
-    title,
-    description: "Idle CPU 19.1% → 4.2% on a 2016 Sony BRAVIA. Depth clock, logo dock, lock screen. No root, every step undoable.",
+    title: shareTitle,
+    description: shareText,
     type: "website",
     images: [{ url: "/assets/share.jpg", width: 1200, height: 630, alt: "Zenith OS Home on a TV" }],
   },
-  twitter: { card: "summary_large_image", title, images: ["/assets/share.jpg"] },
+  twitter: { card: "summary_large_image", title: shareTitle, description: shareText, images: ["/assets/share.jpg"] },
 };
 
 export const viewport: Viewport = {
